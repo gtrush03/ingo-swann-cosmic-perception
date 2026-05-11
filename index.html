@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<!--
+  ARCHETYPE: story-scroll
+  BEST FOR: long-form narratives, brand stories, mission-driven launches,
+            product reveals with pacing, editorial features, retreats, films.
+  REFERENCES: apple.com/iphone, fragmented.fm, are.na/blog longreads.
+  STRUCTURE: nav · hero (full-bleed image + h1 anchor) · chapter 01 · pull-quote ·
+             chapter 02 · gallery interstitial · chapter 03 · cta · footer.
+  Sections are numbered, sticky chapter labels track scroll progress.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Ingo Swann's Cosmic Perception — An archival tribute to the painter, remote-viewer, and Jupiter's first witness.</title>
+  <meta name="description" content="An archival tribute to the painter, remote-viewer, and Jupiter's first witness.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:title" content="Ingo Swann's Cosmic Perception">
+  <meta property="og:description" content="An archival tribute to the painter, remote-viewer, and Jupiter's first witness.">
+  <meta property="og:image" content="assets/hero.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="assets/hero.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg0: #0b0a1f;
+      --bg1: #100f2e;
+      --bg2: #16143e;
+      --ink0: #e9e4d4;
+      --ink1: #c8c3b9;
+      --ink-mute: #858283;
+      --line: #2c2b3a;
+      --line-strong: #4e4b55;
+      --accent: #d4a24c;
+      --accent-soft: #5b4731;
+      --display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg0); color: var(--ink0);
+      font-family: var(--body);
+      font-size: clamp(16px, 0.5vw + 14px, 19px); line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+    .narrow { max-width: 680px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      padding: 18px clamp(20px, 4vw, 32px);
+      display: flex; justify-content: space-between; align-items: center;
+      background: linear-gradient(to bottom, color-mix(in srgb, var(--bg0) 60%, transparent), transparent);
+      mix-blend-mode: difference;
+    }
+    nav .brand { font-family: var(--display); font-weight: 600; color: var(--ink0); text-decoration: none; font-size: 17px; letter-spacing: -0.01em; }
+    nav .chapter-tracker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink0); }
+
+    .hero {
+      position: relative; min-height: 100vh; display: flex; align-items: flex-end;
+      padding: 0 0 clamp(48px, 8vw, 96px); overflow: hidden;
+    }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-bg::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg0) 30%, transparent) 50%, var(--bg0) 100%);
+    }
+    .hero-content { position: relative; z-index: 1; padding: 0 clamp(20px, 4vw, 32px); max-width: 900px; }
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(48px, 9vw, 110px); line-height: 0.96; letter-spacing: -0.03em;
+      font-weight: 600; font-style: italic;
+      margin-top: 24px;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero .lede { color: var(--ink1); margin-top: 28px; font-size: clamp(18px, 1vw + 14px, 22px); max-width: 56ch; }
+
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--ink-mute);
+      padding: 8px 14px;
+      border: 1px solid var(--accent-soft); border-radius: 999px;
+    }
+    .kicker .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+    .chapter { padding: clamp(96px, 14vw, 180px) 0; position: relative; }
+    .chapter h2 {
+      font-family: var(--display); font-weight: 600;
+      font-size: clamp(32px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.025em;
+      margin: 24px 0;
+    }
+    .chapter h2 em { font-style: italic; color: var(--accent); }
+    .chapter .num {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--accent);
+    }
+    .chapter p { margin-top: 24px; color: var(--ink1); }
+    .chapter p:first-of-type::first-letter {
+      font-family: var(--display); font-size: 4em; line-height: 0.9;
+      float: left; padding: 0.05em 0.12em 0 0; color: var(--accent); font-weight: 600;
+    }
+
+    .pullquote {
+      padding: clamp(64px, 10vw, 120px) 0;
+      background: var(--bg1);
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .pullquote blockquote {
+      font-family: var(--display); font-style: italic; font-weight: 500;
+      font-size: clamp(28px, 5vw, 56px); line-height: 1.2; letter-spacing: -0.02em;
+      max-width: 22ch; margin: 0 auto; text-align: center;
+    }
+    .pullquote blockquote em { color: var(--accent); font-style: normal; }
+    .pullquote cite { display: block; margin-top: 32px; text-align: center; font-style: normal; font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); }
+
+    .gallery { padding: clamp(64px, 10vw, 120px) 0; }
+    .gallery-grid {
+      display: grid; gap: 8px; grid-template-columns: repeat(2, 1fr);
+    }
+    @media (min-width: 720px) { .gallery-grid { grid-template-columns: repeat(4, 1fr); } }
+    .gallery-grid img {
+      width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3/4; border-radius: 8px;
+      transition: transform .6s ease;
+    }
+    .gallery-grid img:hover { transform: scale(1.02); }
+
+    .cta-section { padding: clamp(80px, 12vw, 140px) 0; text-align: center; }
+    .cta-section h2 { font-family: var(--display); font-style: italic; font-size: clamp(36px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.025em; }
+    .cta-section h2 em { font-style: normal; color: var(--accent); }
+    .cta-section p { color: var(--ink1); margin: 24px auto 0; max-width: 50ch; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 56px; padding: 0 28px;
+      border-radius: 12px; font-weight: 500; font-size: 16px;
+      text-decoration: none; transition: transform .2s ease;
+      margin-top: 36px;
+    }
+    .btn-primary { background: var(--accent); color: var(--bg0); }
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    footer { border-top: 1px solid var(--line); padding: 48px 0; }
+    footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; }
+    footer .links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; }
+    footer .links a { color: var(--ink1); text-decoration: none; }
+    footer .links a:hover { color: var(--accent); }
+    footer .made { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal { opacity: 0; transform: translateY(30px); animation: reveal .9s ease-out forwards; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+      @keyframes reveal { to { opacity: 1; transform: translateY(0); } }
+    }
+
+    /* === Genie composed sections: heritage-archival cosmic theme === */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 28px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.eyebrow .rn {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--accent);
+  position: relative;
+  padding: 0 10px;
+  letter-spacing: 0;
+}
+.eyebrow .rn::before {
+  content: "";
+  position: absolute;
+  inset: -6px -3px;
+  border: 1px solid var(--accent-soft);
+  border-radius: 50%;
+}
+
+.composed {
+  padding: clamp(80px, 12vw, 160px) 0;
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+.composed:first-of-type { border-top: none; }
+.composed h2 {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(34px, 5.2vw, 64px);
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+  margin: 0 0 28px;
+  max-width: 18ch;
+}
+.composed h2 em { font-style: normal; color: var(--accent); }
+.composed p {
+  color: var(--ink1);
+  margin-top: 18px;
+  font-size: clamp(16px, 0.45vw + 14px, 18px);
+}
+.composed .lede {
+  color: var(--ink0);
+  font-size: clamp(18px, 1vw + 14px, 22px);
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  max-width: 32ch;
+  line-height: 1.4;
+}
+.composed .aside { color: var(--ink-mute); font-style: italic; }
+
+/* Drop-cap for narrative sections */
+.composed-narrative-quote p:first-of-type::first-letter {
+  font-family: var(--display);
+  font-size: 4.4em;
+  float: left;
+  line-height: 0.85;
+  padding: 8px 14px 0 0;
+  color: var(--accent);
+  font-style: italic;
+  font-weight: 600;
+}
+
+/* Three pillars */
+.composed-three-pillars .pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(32px, 4vw, 56px);
+  margin-top: 56px;
+}
+@media (min-width: 760px) {
+  .composed-three-pillars .pillars { grid-template-columns: repeat(3, 1fr); }
+}
+.composed-three-pillars .pillar {
+  border-top: 1px solid var(--accent-soft);
+  padding-top: 24px;
+  position: relative;
+}
+.composed-three-pillars .pillar-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.composed-three-pillars .pillar h3 {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 24px;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: var(--ink0);
+}
+.composed-three-pillars .pillar p { margin-top: 12px; }
+
+/* Pull quotes */
+.composed-pull { background: var(--bg1); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.composed-pull blockquote {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink0);
+  max-width: 26ch;
+  margin: 0 auto;
+  text-align: center;
+}
+.composed-pull blockquote em { color: var(--accent); font-style: normal; }
+.composed-pull cite {
+  display: block;
+  text-align: center;
+  margin-top: 28px;
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+/* Timeline */
+.composed-timeline .timeline {
+  list-style: none;
+  margin: 56px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  counter-reset: tl;
+  position: relative;
+}
+@media (min-width: 820px) {
+  .composed-timeline .timeline { grid-template-columns: repeat(2, 1fr); column-gap: 56px; }
+}
+.composed-timeline .timeline li {
+  position: relative;
+  padding: 32px 0 32px 56px;
+  border-top: 1px solid var(--line);
+  counter-increment: tl;
+}
+.composed-timeline .timeline li:last-child { border-bottom: 1px solid var(--line); }
+.composed-timeline .timeline li::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 38px;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg0);
+  box-shadow: 0 0 0 4px var(--bg0), 0 0 12px var(--accent);
+}
+.composed-timeline .t-date {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.composed-timeline h4 {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 22px;
+  margin: 8px 0 0;
+  color: var(--ink0);
+  letter-spacing: -0.015em;
+}
+.composed-timeline h4 + p { margin-top: 10px; }
+.composed-timeline p em { color: var(--ink0); font-style: italic; font-weight: 500; }
+
+/* Stat block */
+.composed-stat .stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-top: 48px;
+}
+@media (min-width: 820px) {
+  .composed-stat .stat-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.composed-stat .stat {
+  padding: 36px 24px;
+  background: var(--bg0);
+}
+.composed-stat .stat-v {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1;
+  color: var(--accent);
+  letter-spacing: -0.025em;
+  font-feature-settings: "tnum","zero";
+}
+.composed-stat .stat-l {
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  line-height: 1.5;
+}
+.composed-stat .note {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--ink-mute);
+  margin-top: 32px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+/* Gallery */
+.composed-gallery .gal4 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 56px;
+}
+@media (min-width: 820px) {
+  .composed-gallery .gal4 { grid-template-columns: repeat(4, 1fr); }
+}
+.composed-gallery figure { margin: 0; }
+.composed-gallery img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: 4px;
+  filter: saturate(0.9) brightness(0.95);
+  transition: filter .5s ease, transform .5s ease;
+}
+.composed-gallery img:hover {
+  filter: saturate(1.05) brightness(1.05);
+  transform: scale(1.01);
+}
+.composed-gallery figcaption {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.composed-gallery .cap-meta {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-top: 36px;
+  max-width: 60ch;
+}
+.composed-gallery .cap-meta em { color: var(--ink1); font-style: italic; }
+
+/* CTA band */
+.composed-cta-band {
+  background: linear-gradient(180deg, var(--bg1), var(--bg0));
+  text-align: left;
+}
+.composed-cta-band .cta-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 40px;
+  border-top: 1px solid var(--accent-soft);
+}
+.composed-cta-band .cta-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 4px;
+  border-bottom: 1px solid var(--accent-soft);
+  color: var(--ink0);
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(18px, 1.6vw + 12px, 26px);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: color .25s ease, padding .25s ease;
+}
+.composed-cta-band .cta-links a:hover {
+  color: var(--accent);
+  padding-left: 16px;
+}
+
+/* === Hero adjustments — cosmic cinematic === */
+.hero { background: var(--bg0); }
+.hero-bg img {
+  object-position: center;
+  filter: brightness(0.55) saturate(1.05) contrast(1.05);
+}
+.hero-bg::after {
+  background:
+    radial-gradient(ellipse at 50% 30%, transparent 0%, color-mix(in srgb, var(--bg0) 60%, transparent) 55%, var(--bg0) 100%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--bg0) 40%, transparent) 0%, transparent 40%, color-mix(in srgb, var(--bg0) 80%, transparent) 80%, var(--bg0) 100%);
+}
+.hero h1 { font-style: italic; font-weight: 400; }
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero .kicker { background: rgba(11,10,31,.55); backdrop-filter: blur(8px); }
+
+/* Subtle star field overlay on the whole page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(233,228,212,.45) 50%, transparent 60%),
+    radial-gradient(1px 1px at 78% 32%, rgba(233,228,212,.35) 50%, transparent 60%),
+    radial-gradient(1px 1px at 22% 64%, rgba(233,228,212,.4) 50%, transparent 60%),
+    radial-gradient(1px 1px at 56% 82%, rgba(212,162,76,.35) 50%, transparent 60%),
+    radial-gradient(1px 1px at 88% 88%, rgba(233,228,212,.3) 50%, transparent 60%),
+    radial-gradient(1.5px 1.5px at 44% 24%, rgba(233,228,212,.25) 50%, transparent 60%),
+    radial-gradient(0.6px 0.6px at 8% 92%, rgba(233,228,212,.45) 50%, transparent 60%),
+    radial-gradient(1px 1px at 66% 12%, rgba(212,162,76,.25) 50%, transparent 60%);
+  background-size: 100% 100%;
+  opacity: .9;
+}
+
+/* Chapter tracker on the nav: a ring around current section number */
+nav .chapter-tracker { color: var(--ink-mute); }
+
+/* Footer */
+footer { border-top: 1px solid var(--line); }
+footer .made em { color: var(--accent); font-style: italic; }
+
+/* Anti-bare-styled cleanups */
+section.chapter, section.pullquote, section.gallery, section.cta-section { display: none; }
+
+/* CTA primary button glow */
+.btn-primary { box-shadow: 0 0 32px -8px var(--accent); }
+.btn-primary:hover { box-shadow: 0 0 40px -4px var(--accent); }
+
+/* Lede typography on hero */
+.hero .lede { color: var(--ink1); font-family: var(--body); font-weight: 300; max-width: 56ch; }
+
+/* Anchor visibility — give padding for fixed nav */
+section[id] { scroll-margin-top: 80px; }
+
+/* Sticky chapter rule above each composed section */
+.composed::after {
+  content: "✷";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg0);
+  color: var(--accent-soft);
+  padding: 0 14px;
+  font-size: 12px;
+}
+.composed:first-of-type::after { display: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="brand">Ingo Swann's Cosmic Perception</a>
+  <span class="chapter-tracker">1933 — 2013 · ARTIST · REMOTE VIEWER</span>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"><img src="assets/hero.jpg" alt="A full disk of Jupiter, banded clouds in cream and ochre against deep indigo space."></div>
+  <div class="hero-content">
+    <span class="kicker"><span class="dot"></span>1933 — 2013 · ARTIST · REMOTE VIEWER</span>
+    <h1>Ingo Swann's <em>Cosmic Perception</em></h1>
+    <p class="lede">The painter from Telluride who closed his eyes in California and sketched the rings of Jupiter — six years before NASA's cameras arrived.</p>
+  </div>
+</section>
+
+<!-- composed body: 8 sections from sections_structured -->
+
+<section class="composed composed-narrative-quote" id="man">
+  <div class="narrow">
+    <div class="eyebrow"><span class="rn">I.</span> the man</div>
+    <h2>An artist who used his mind as a telescope.</h2>
+    <p>Ingo Douglass Swann — born September 14, 1933 in Telluride, Colorado; died January 31, 2013 — was a painter, author, and the psychic whose claims of clairvoyance were investigated by the CIA's Stargate Project. He is credited with coining the term <em>remote viewing</em>: the use of extrasensory perception to perceive distant persons, places, or events.</p>
+    <p class="aside">Before the laboratories. Before the protocols. He was, first and always, an artist.</p>
+  </div>
+</section>
+
+<section class="composed composed-three-pillars" id="method">
+  <div class="wrap">
+    <div class="eyebrow"><span class="rn">II.</span> the practice</div>
+    <h2>Remote viewing, in his own framing.</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <h3>Coordinate viewing</h3>
+        <p>A viewer, given only latitude and longitude, could describe a target site — a protocol later developed and funded by the CIA at the Stanford Research Institute.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <h3>Controlled protocol</h3>
+        <p>Working with physicists Harold Puthoff and Russell Targ at SRI, Swann pushed for tightened controls to eliminate cueing and rule out coincidence as a possible source of accuracy.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <h3>The universal field</h3>
+        <p>He believed consciousness extends beyond the brain into a shared field, allowing nonlocal perception — a view that anticipated later quantum-consciousness debate by decades.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="composed composed-pull" id="quote-jupiter">
+  <div class="narrow">
+    <blockquote>“I had the feeling I was looking at <em>the inside of myself</em> and the outside of Jupiter simultaneously.”</blockquote>
+    <cite>— attributed to I.S., SRI session notebook, c. 1973</cite>
+  </div>
+</section>
+
+<section class="composed composed-timeline" id="jupiter">
+  <div class="narrow">
+    <div class="eyebrow"><span class="rn">III.</span> jupiter</div>
+    <h2>April 27, 1973 — the Jupiter probe.</h2>
+    <p class="lede">Six years before Voyager 1's flyby, Swann sat in silence at SRI and described a world no telescope had yet resolved.</p>
+  </div>
+  <div class="wrap">
+    <ol class="timeline">
+      <li>
+        <span class="t-date">27 Apr 1973</span>
+        <h4>The session</h4>
+        <p>At SRI, Swann asked for thirty minutes of silence. He later said the act of "seeing" Jupiter took about three and a half minutes, with total observations lasting roughly twenty.</p>
+      </li>
+      <li>
+        <span class="t-date">1973</span>
+        <h4>What he reported</h4>
+        <p>A hydrogen mantle. Ice crystals. Tornado-like cyclones. Magnetic auroras he called "rainbows," high infrared emissions, orange-hued clouds — and <em>a ring around the planet</em>, dismissed by astronomers at the time.</p>
+      </li>
+      <li>
+        <span class="t-date">1973—75</span>
+        <h4>Pioneer 10 &amp; 11</h4>
+        <p>The first two probes to reach Jupiter would, in subsequent years, confirm six of the elements Swann had described before leaving California.</p>
+      </li>
+      <li>
+        <span class="t-date">1979</span>
+        <h4>Voyager 1</h4>
+        <p>Confirmed Jupiter's faint rings, the colossal storm-banding, the hydrogen–helium atmosphere, and Io's volcanism — features the world had not yet seen when Swann sketched them.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="composed composed-stat" id="record">
+  <div class="wrap">
+    <div class="eyebrow"><span class="rn">IV.</span> the record</div>
+    <h2>The raw data.</h2>
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="stat-v">4</div>
+        <div class="stat-l">pages of raw session notes</div>
+      </div>
+      <div class="stat">
+        <div class="stat-v">~300</div>
+        <div class="stat-l">pages of feedback &amp; analysis</div>
+      </div>
+      <div class="stat">
+        <div class="stat-v">13</div>
+        <div class="stat-l">atmospheric features sketched</div>
+      </div>
+      <div class="stat">
+        <div class="stat-v">6 yrs</div>
+        <div class="stat-l">before Voyager confirmation</div>
+      </div>
+    </div>
+    <p class="note">The original transcripts are preserved in the CIA FOIA Reading Room; Swann's personal archives are held at the University of West Georgia.</p>
+  </div>
+</section>
+
+<section class="composed composed-gallery" id="painter">
+  <div class="narrow">
+    <div class="eyebrow"><span class="rn">V.</span> the painter</div>
+    <h2>He painted what he saw on the other side of distance.</h2>
+    <p>Before the experiments, before the CIA, Swann was an artist — a fixture of the downtown New York scene in the 1970s and '80s, painting cosmologies of planets, beings, and inner light. The canvases were not illustrations of his sessions so much as parallel evidence: the same eye, turned inward.</p>
+  </div>
+  <div class="wrap">
+    <div class="gal4">
+      <figure><img src="assets/g1.jpg" alt="A close view of Jupiter's Great Red Spot, photographed by Voyager 1 in 1979."><figcaption>Voyager 1 · Great Red Spot · 1979</figcaption></figure>
+      <figure><img src="assets/g4.jpg" alt="Jupiter as seen from a Hubble Space Telescope portrait, banded clouds in cream and ochre."><figcaption>Banded clouds · later Hubble portrait</figcaption></figure>
+      <figure><img src="assets/g2.jpg" alt="Europa transiting above Jupiter's clouds, photographed by Voyager 1 on March 3, 1979."><figcaption>Europa above Jupiter · 3 Mar 1979</figcaption></figure>
+      <figure><img src="assets/g3.jpg" alt="Jovian aurora, photographed by Juno spacecraft."><figcaption>Jovian aurora · "rainbows" · later imaging</figcaption></figure>
+    </div>
+    <p class="cap-meta">All planetary imagery: NASA / public domain — shown here as <em>posterior confirmation</em> of features Swann described before any spacecraft had arrived.</p>
+  </div>
+</section>
+
+<section class="composed composed-pull" id="goats">
+  <div class="narrow">
+    <div class="eyebrow"><span class="rn">VI.</span> on the men who stare at goats</div>
+    <h2>Pop culture footnote.</h2>
+    <p>Swann was a central figure in the Stargate Project — the same Cold War psi program that became the loose backdrop for Jon Ronson's <em>The Men Who Stare at Goats</em> and the 2009 film adaptation. He is not portrayed by name onscreen; the film's First Earth Battalion characters draw more directly from Jim Channon. But it is Swann's protocols — coordinates, controls, careful notation — that the program was built around. The goats came later. He was already at the desk.</p>
+  </div>
+</section>
+
+<section class="composed composed-pull" id="legacy">
+  <div class="narrow">
+    <div class="eyebrow"><span class="rn">VII.</span> legacy</div>
+    <h2>The mind as instrument.</h2>
+    <p>Swann's gift was not certainty but a refusal to let the mind be small. He moved subjective reports into structured protocols, asked the world to judge by data, and left a method behind. Whether or not you believe — the Jupiter file remains on record. And the rings are still there.</p>
+  </div>
+</section>
+
+<section class="composed composed-cta-band" id="archive">
+  <div class="narrow">
+    <div class="eyebrow"><span class="rn">VIII.</span> read the originals</div>
+    <h2>The archive is open.</h2>
+    <p>The CIA's Stargate documents are public. The estate maintains a catalogue of his paintings. His own books remain in print.</p>
+    <div class="cta-links">
+      <a href="https://www.cia.gov/readingroom/collection/stargate" target="_blank" rel="noopener">CIA Stargate FOIA Reading Room ✷</a>
+      <a href="https://www.ingoswann.com/" target="_blank" rel="noopener">ingoswann.com (estate) ✷</a>
+      <a href="https://www.westga.edu/library/special-collections.php" target="_blank" rel="noopener">Univ. of West Georgia Special Collections ✷</a>
+      <a href="https://en.wikipedia.org/wiki/Ingo_Swann" target="_blank" rel="noopener">Wikipedia entry ✷</a>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="wrap row">
+    <div class="made">Made for <em>@marmo</em> · 11 May 2026 · ✷</div>
+    <div class="links"><a href="https://www.cia.gov/readingroom/collection/stargate" target="_blank" rel="noopener">CIA Stargate FOIA</a><a href="https://www.ingoswann.com/" target="_blank" rel="noopener">ingoswann.com</a><a href="#jupiter">Jupiter file</a><a href="#archive">Archive</a></div>
+  </div>
+</footer>
+
+<a href="https://jelly-claw.com" target="_blank" rel="noopener" style="position:fixed;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;background:rgba(11,10,31,.78);backdrop-filter:blur(12px);border:1px solid rgba(212,162,76,.18);border-radius:999px;color:#858283;font:11px/1 Inter,sans-serif;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;z-index:9999;"><img src="/favicon.svg" width="20" height="20" alt=""><span>genie</span></a>
+
+</body>
+</html>
